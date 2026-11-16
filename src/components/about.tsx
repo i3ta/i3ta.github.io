@@ -4,20 +4,32 @@ export const About = () => {
       <h1 className="gradient-heading col-span-2 text-center">About</h1>
       <div className="content col-span-2 flex flex-col gap-4 p-4">
         <p>
-          As a member of my school’s informatics olympiad team, I discovered a
-          deep passion for programming—drawn by the thrill of problem-solving
-          and the creativity of building complex systems from a blank screen.
-          Inspired by my parents, both of whom are doctors, I’ve also grown up
-          with a strong appreciation for the impact of medicine. Bioinformatics
-          gives me a way to unite these two worlds: the power of computation and
-          the drive to improve lives.
+          In addition to my academic studies, I have a strong passion for
+          software engineering and its potential to drive innovation across
+          fields. I’ve worked on projects ranging from full-stack web
+          applications to systems-level tools, gaining hands-on experience with
+          modern frameworks such as React, Spring Boot, and Docker. I enjoy
+          tackling challenging problems through code, whether it’s optimizing
+          performance, building intuitive user experiences, or designing
+          reliable backend systems. Just as importantly, I value
+          collaboration—many of my most rewarding projects have come from
+          working alongside others to bring an idea to life.
         </p>
         <p>
-          I believe technology has the potential to make healthcare more
-          accessible, affordable, and equitable. My goal is to help bridge the
-          gap in care for underserved communities, especially those in rural or
-          impoverished areas. Through code and compassion, I hope to build tools
-          that bring hope and healing to those who need it most.
+          At the same time, I’ve found that my interests extend beyond
+          traditional software development into the life sciences, where
+          computation and biology intersect in powerful ways. While many in
+          computational biology begin with a strong foundation in biology and
+          later pick up programming, I’ve approached the field from the opposite
+          direction—starting with a deep understanding of computing. I believe
+          that to truly harness the power of algorithms, machine learning, and
+          data modeling in medicine, it’s essential to be fluent in both
+          disciplines. This dual perspective has shaped my approach to research
+          and development in biotechnology. From leading projects in neural
+          control algorithms to contributing to molecular engineering
+          initiatives, my work aims to bridge the gap between computation and
+          life sciences. You can explore some of my key projects, publications,
+          and ongoing work below.
         </p>
       </div>
       <img
