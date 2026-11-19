@@ -1,0 +1,17 @@
+@import url("https://googleapis.com");
+
+.conveyor-grid-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.conveyor-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.conveyor {
+  font-family: "Roboto Mono", monospace;
+  font-size: 8pt;
+  margin: 0;
+}

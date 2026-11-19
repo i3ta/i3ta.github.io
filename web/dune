@@ -1,0 +1,6 @@
+(include_subdirs qualified)
+
+(executable
+ (name main)
+ (modes js)
+ (libraries bonsai.web core str))
