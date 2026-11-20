@@ -14,7 +14,7 @@ module Dir = struct
     | UpRight
     | DownLeft
     | DownRight
-    | None
+    | Empty
 end
 
 let conveyor_up_down tick =
@@ -149,7 +149,7 @@ let component ~dir ~tick ~obj _graph =
         | Dir.UpLeft -> conveyor_up_left tick
         | Dir.RightUp -> conveyor_right_up tick
         | Dir.UpRight -> conveyor_up_right tick
-        | Dir.None -> [ "     "; "     "; "     " ]
+        | Empty -> [ "     "; "     "; "     " ]
       in
       let raw_text = String.concat "\n" ascii in
       let regex = Str.regexp "A" in

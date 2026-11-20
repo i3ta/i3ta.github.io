@@ -1,5 +1,10 @@
 @import url("https://googleapis.com");
 
+body {
+  background-color: #1e3b2f;
+  color: #7f8c6a;
+}
+
 .conveyor-grid-row {
   display: flex;
   flex-direction: row;

@@ -5,20 +5,146 @@ open Components.Factory.Conveyor.Dir
 
 let grid =
   [
-    [ DownRight; LeftRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ DownUp; RightDown; RightLeft; RightLeft; UpLeft ];
-    [ DownUp; UpRight; LeftRight; LeftRight; LeftDown ];
-    [ RightUp; RightLeft; RightLeft; RightLeft; UpLeft ];
+    [
+      Empty;
+      Empty;
+      RightDown;
+      RightLeft;
+      RightLeft;
+      RightLeft;
+      RightLeft;
+      RightLeft;
+      RightLeft;
+      DownLeft;
+      Empty;
+      Empty;
+    ];
+    [
+      Empty;
+      Empty;
+      UpRight;
+      LeftRight;
+      LeftRight;
+      LeftRight;
+      LeftDown;
+      DownRight;
+      LeftRight;
+      LeftUp;
+      Empty;
+      Empty;
+    ];
+    [
+      RightDown;
+      RightLeft;
+      RightLeft;
+      DownLeft;
+      RightDown;
+      RightLeft;
+      UpLeft;
+      DownUp;
+      RightDown;
+      RightLeft;
+      RightLeft;
+      DownLeft;
+    ];
+    [
+      UpDown;
+      DownRight;
+      LeftDown;
+      DownUp;
+      UpDown;
+      DownRight;
+      LeftRight;
+      LeftUp;
+      UpDown;
+      DownRight;
+      LeftDown;
+      DownUp;
+    ];
+    [
+      UpDown;
+      DownUp;
+      UpDown;
+      RightUp;
+      UpLeft;
+      DownUp;
+      Empty;
+      Empty;
+      UpDown;
+      DownUp;
+      UpDown;
+      DownUp;
+    ];
+    [
+      UpRight;
+      LeftUp;
+      UpDown;
+      DownRight;
+      LeftDown;
+      DownUp;
+      Empty;
+      Empty;
+      UpDown;
+      DownUp;
+      UpRight;
+      LeftUp;
+    ];
+    [
+      RightDown;
+      RightLeft;
+      UpLeft;
+      DownUp;
+      UpDown;
+      RightUp;
+      RightLeft;
+      RightLeft;
+      UpLeft;
+      RightUp;
+      RightLeft;
+      DownLeft;
+    ];
+    [
+      UpRight;
+      LeftRight;
+      LeftDown;
+      DownUp;
+      UpRight;
+      LeftRight;
+      LeftDown;
+      DownRight;
+      LeftRight;
+      LeftRight;
+      LeftRight;
+      LeftUp;
+    ];
+    [
+      Empty;
+      Empty;
+      UpDown;
+      DownUp;
+      RightDown;
+      RightLeft;
+      UpLeft;
+      RightUp;
+      RightLeft;
+      DownLeft;
+      Empty;
+      Empty;
+    ];
+    [
+      Empty;
+      Empty;
+      UpRight;
+      LeftUp;
+      UpRight;
+      LeftRight;
+      LeftRight;
+      LeftRight;
+      LeftRight;
+      LeftUp;
+      Empty;
+      Empty;
+    ];
   ]
   |> List.map Array.of_list |> Array.of_list
 
@@ -50,7 +176,7 @@ type action = Tick | Toggle | Step
 
 let component graph =
   let objects_init =
-    CoordMap.empty |> CoordMap.add (0, 0) "✺" |> CoordMap.add (0, 3) "☒"
+    CoordMap.empty |> CoordMap.add (0, 3) "✺" |> CoordMap.add (0, 6) "☒"
   in
   let state, inject =
     Bonsai.state_machine0
