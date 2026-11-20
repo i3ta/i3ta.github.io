@@ -1,8 +1,15 @@
-@import url("https://googleapis.com");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap");
+
+:root {
+  --dark-gr: #1e3b2f;
+  --light-gr: #7f8c6a;
+  --tan: #c8b48a;
+  --white: #f5f0e6;
+}
 
 body {
-  background-color: #1e3b2f;
-  color: #7f8c6a;
+  background-color: var(--dark-gr);
+  color: var(--light-gr);
 }
 
 .conveyor-grid-row {
