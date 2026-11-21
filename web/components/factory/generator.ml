@@ -189,11 +189,12 @@ let conveyors_of_tree ~free ~tree =
     next
 
 let generate_grid content_w content_h bg_w bg_h =
+  (* A tree cell expands into 2 x 2 conveyor tiles, each 32 x 42 CSS pixels. *)
   let w, h = (64., 84.) in
-  let bg_cols = max 0 (int_of_float (bg_w /. w)) in
-  let bg_rows = max 0 (int_of_float (bg_h /. h)) in
-  let content_cols = int_of_float (content_w /. w) in
-  let content_rows = int_of_float (content_h /. h) in
+  let bg_cols = max 0 (int_of_float (ceil (bg_w /. w))) in
+  let bg_rows = max 0 (int_of_float (ceil (bg_h /. h))) in
+  let content_cols = int_of_float (ceil (content_w /. w)) in
+  let content_rows = int_of_float (ceil (content_h /. h)) in
   let get_bounds bg content =
     let round2 a b = if a mod 2 == b mod 2 then a else a + 1 in
     let keep = (bg - round2 content bg) / 2 in

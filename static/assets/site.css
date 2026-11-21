@@ -27,41 +27,65 @@ h2 {
 }
 
 .banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 600pt;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.banner > div {
+#banner-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.banner-content {
-  margin: 10px;
+#banner-content h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+}
+
+#banner-content h2 {
+  font-size: clamp(1rem, 2.1vw, 1.666667rem);
 }
 
 .banner-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100dvw;
-  height: 100%;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: -1000;
+  z-index: 0;
+}
+
+.banner-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 80%, var(--dark-gr));
 }
 
 .conveyor-grid-row {
+  flex: none;
   display: flex;
   flex-direction: row;
 }
 
 .conveyor-grid {
+  flex: none;
+  width: max-content;
   display: flex;
   flex-direction: column;
   color: var(--light-gr);
@@ -78,6 +102,12 @@ h2 {
 }
 
 .conveyor {
+  box-sizing: border-box;
+  flex: none;
+  width: 32px;
+  height: 42px;
+  line-height: 14px;
+  white-space: pre;
   font-family: "IBM Plex Mono", monospace;
   font-size: 8pt;
   margin: 0;

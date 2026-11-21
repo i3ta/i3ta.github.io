@@ -140,4 +140,7 @@ let component graph =
                 [ Vdom.Node.text "Problem Solver. Engineer. Programmer." ];
             ];
           Vdom.Node.div ~attrs:[ bg_attr; Vdom.Attr.class_ "banner-bg" ] [ bg ];
+          Vdom.Node.div
+            ~attrs:[ bg_attr; Vdom.Attr.class_ "banner-bg-overlay" ]
+            [];
         ])
