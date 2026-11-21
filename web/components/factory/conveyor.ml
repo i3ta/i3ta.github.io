@@ -1,6 +1,6 @@
 open! Bonsai_web.Cont
 
-module Dir = struct
+module Out = struct
   type t =
     | UpDown
     | DownUp
@@ -134,30 +134,30 @@ let conveyor_up_right tick =
   | _ -> []
 
 let component ~dir ~tick ~obj _graph =
-  Bonsai.map2 tick obj ~f:(fun tick obj ->
-      let ascii =
-        match dir with
-        | Dir.LeftRight -> conveyor_left_right tick
-        | Dir.RightLeft -> conveyor_right_left tick
-        | Dir.UpDown -> conveyor_up_down tick
-        | Dir.DownUp -> conveyor_down_up tick
-        | Dir.LeftDown -> conveyor_left_down tick
-        | Dir.DownLeft -> conveyor_down_left tick
-        | Dir.RightDown -> conveyor_right_down tick
-        | Dir.DownRight -> conveyor_down_right tick
-        | Dir.LeftUp -> conveyor_left_up tick
-        | Dir.UpLeft -> conveyor_up_left tick
-        | Dir.RightUp -> conveyor_right_up tick
-        | Dir.UpRight -> conveyor_up_right tick
-        | Empty -> [ "     "; "     "; "     " ]
-      in
-      let raw_text = String.concat "\n" ascii in
-      let regex = Str.regexp "A" in
-      let text =
-        match obj with
-        | None -> Str.global_substitute regex (fun _ -> " ") raw_text
-        | Some o -> Str.global_substitute regex (fun _ -> o) raw_text
-      in
-      Vdom.Node.pre
-        ~attrs:[ Vdom.Attr.class_ "conveyor" ]
-        [ Vdom.Node.text text ])
+  let ascii =
+    match dir with
+    | Out.LeftRight -> conveyor_left_right tick
+    | Out.RightLeft -> conveyor_right_left tick
+    | Out.UpDown -> conveyor_up_down tick
+    | Out.DownUp -> conveyor_down_up tick
+    | Out.LeftDown -> conveyor_left_down tick
+    | Out.DownLeft -> conveyor_down_left tick
+    | Out.RightDown -> conveyor_right_down tick
+    | Out.DownRight -> conveyor_down_right tick
+    | Out.LeftUp -> conveyor_left_up tick
+    | Out.UpLeft -> conveyor_up_left tick
+    | Out.RightUp -> conveyor_right_up tick
+    | Out.UpRight -> conveyor_up_right tick
+    | Empty -> [ "     "; "     "; "     " ]
+  in
+  let raw_text = String.concat "\n" ascii in
+  let children =
+    Str.full_split (Str.regexp "A") raw_text
+    |> List.map (function
+      | Str.Text text -> Vdom.Node.text text
+      | Str.Delim _ ->
+          Vdom.Node.span
+            ~attrs:[ Vdom.Attr.class_ "crate" ]
+            [ Vdom.Node.text (Option.value obj ~default:" ") ])
+  in
+  Vdom.Node.pre ~attrs:[ Vdom.Attr.class_ "conveyor" ] children

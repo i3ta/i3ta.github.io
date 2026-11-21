@@ -3,6 +3,11 @@
 (executable
  (name main)
  (modes js)
- (libraries bonsai.web bonsai.web_ui_url_var core str)
+ (libraries
+  bonsai.web
+  bonsai.web_ui_url_var
+  core
+  str
+  bonsai.web_ui_element_size_hooks)
  (preprocess
   (pps ppx_jane bonsai.ppx_bonsai)))
