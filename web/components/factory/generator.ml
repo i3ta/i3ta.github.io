@@ -188,27 +188,45 @@ let conveyors_of_tree ~free ~tree =
         row)
     next
 
-let generate_grid content_w content_h bg_w bg_h =
+type layout = {
+  rows : int;
+  cols : int;
+  content_top : int;
+  content_bottom : int;
+  content_left : int;
+  content_right : int;
+}
+
+let layout_of_dimensions content_w content_h bg_w bg_h =
   (* A tree cell expands into 2 x 2 conveyor tiles, each 32 x 42 CSS pixels. *)
   let w, h = (64., 84.) in
-  let bg_cols = max 0 (int_of_float (ceil (bg_w /. w))) in
-  let bg_rows = max 0 (int_of_float (ceil (bg_h /. h))) in
+  let cols = max 0 (int_of_float (ceil (bg_w /. w))) in
+  let rows = max 0 (int_of_float (ceil (bg_h /. h))) in
   let content_cols = int_of_float (ceil (content_w /. w)) in
   let content_rows = int_of_float (ceil (content_h /. h)) in
   let get_bounds bg content =
-    let round2 a b = if a mod 2 == b mod 2 then a else a + 1 in
+    let round2 a b = if a mod 2 = b mod 2 then a else a + 1 in
     let keep = (bg - round2 content bg) / 2 in
-    (keep, bg - keep)
+    keep, bg - keep
   in
-  let lb_cols, ub_cols = get_bounds bg_cols content_cols in
-  let lb_rows, ub_rows = get_bounds bg_rows content_rows in
+  let content_left, content_right = get_bounds cols content_cols in
+  let content_top, content_bottom = get_bounds rows content_rows in
+  { rows; cols; content_top; content_bottom; content_left; content_right }
+
+let generate_grid_from_layout layout =
   let should_fill r c =
-    r < lb_rows - 1 || r > ub_rows || c < lb_cols - 1 || c > ub_cols
+    r < layout.content_top - 1 || r > layout.content_bottom
+    || c < layout.content_left - 1 || c > layout.content_right
   in
   let free =
-    Array.init bg_rows (fun r -> Array.init bg_cols (fun c -> should_fill r c))
+    Array.init layout.rows (fun r ->
+      Array.init layout.cols (fun c -> should_fill r c))
   in
   let tree = generate_tree ~free in
   conveyors_of_tree ~free ~tree
+
+let generate_grid content_w content_h bg_w bg_h =
+  generate_grid_from_layout
+    (layout_of_dimensions content_w content_h bg_w bg_h)
 
 let () = Random.init 124

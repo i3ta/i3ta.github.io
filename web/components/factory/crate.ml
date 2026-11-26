@@ -9,11 +9,12 @@ end
 module CoordMap = Map.Make (Coord)
 
 let conveyor_update = function
-  | Out.LeftRight | Out.DownRight | Out.UpRight -> (0, 1)
-  | Out.RightLeft | Out.DownLeft | Out.UpLeft -> (0, -1)
-  | Out.UpDown | Out.LeftDown | Out.RightDown -> (1, 0)
-  | Out.DownUp | Out.LeftUp | Out.RightUp -> (-1, 0)
-  | Out.Empty -> (0, 0)
+  | Out.LeftRight | Out.DownRight | Out.UpRight -> [ (0, 1) ]
+  | Out.RightLeft | Out.DownLeft | Out.UpLeft -> [ (0, -1) ]
+  | Out.UpDown | Out.LeftDown | Out.RightDown -> [ (1, 0) ]
+  | Out.DownUp | Out.LeftUp | Out.RightUp -> [ (-1, 0) ]
+  | Out.UpDownRight | Out.LeftDownRight -> [ (1, 0); (0, 1) ]
+  | Out.Empty -> [ (0, 0) ]
 
 let update_state ~state ~conveyors =
   let valid r c =
@@ -26,7 +27,9 @@ let update_state ~state ~conveyors =
   CoordMap.fold
     (fun (r, c) v acc ->
       if valid r c then
-        let dr, dc = conveyor_update conveyors.(r).(c) in
-        CoordMap.add (r + dr, c + dc) v acc
+        List.fold_left
+          (fun acc (dr, dc) -> CoordMap.add (r + dr, c + dc) v acc)
+          acc
+          (conveyor_update conveyors.(r).(c))
       else acc)
     state CoordMap.empty

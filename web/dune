@@ -10,4 +10,4 @@
   str
   bonsai.web_ui_element_size_hooks)
  (preprocess
-  (pps ppx_jane bonsai.ppx_bonsai)))
+  (pps ppx_jane js_of_ocaml-ppx bonsai.ppx_bonsai)))
