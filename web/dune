@@ -1,0 +1,13 @@
+(include_subdirs qualified)
+
+(executable
+ (name main)
+ (modes js)
+ (libraries
+  bonsai.web
+  bonsai.web_ui_url_var
+  core
+  str
+  bonsai.web_ui_element_size_hooks)
+ (preprocess
+  (pps ppx_jane js_of_ocaml-ppx bonsai.ppx_bonsai)))
