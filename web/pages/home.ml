@@ -1,4 +1,5 @@
 open! Bonsai_web.Cont
+open Bonsai.Let_syntax
 open Components.Ui
 open Components.Background
 
@@ -34,7 +35,12 @@ let render_banner graph =
                       ]
                     [ linkedin_icon () ];
                   Vdom.Node.a
-                    ~attrs:[ Vdom.Attr.class_ "button primary" ]
+                    ~attrs:
+                      [
+                        Vdom.Attr.class_ "button primary";
+                        Vdom.Attr.href "assets/resume.pdf";
+                        Vdom.Attr.target "_blank";
+                      ]
                     [ Vdom.Node.text "Resume" ];
                   Vdom.Node.a
                     ~attrs:
@@ -218,20 +224,13 @@ let render_experience ~page_dims graph =
             ];
         ])
 
-let render_projects _graph =
-  Bonsai.return (Vdom.Node.section ~attrs:[ Vdom.Attr.class_ "projects" ] [])
-
 let component graph =
   let page_dims, page_attr = measure_el graph in
   let banner = render_banner graph in
   let about = render_about graph in
   let experience = render_experience ~page_dims graph in
-  let projects = render_projects graph in
   let footer = render_footer graph in
-  let children =
-    Bonsai.map5 banner experience about projects footer
-      ~f:(fun banner experience about projects footer ->
-        [ banner; about; experience; projects; footer ])
-  in
-  Bonsai.map2 children page_attr ~f:(fun children page_attr ->
-      Vdom.Node.main ~attrs:[ page_attr; Vdom.Attr.class_ "page" ] children)
+  let%arr banner and experience and about and footer and page_attr in
+  Vdom.Node.main
+    ~attrs:[ page_attr; Vdom.Attr.class_ "page" ]
+    [ banner; about; experience; footer ]

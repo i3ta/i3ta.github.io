@@ -1,0 +1,64 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.1.1"
+
+      - name: Install dependencies
+        run: |
+          opam install -y \
+            dune.3.23.1 \
+            bonsai.v0.17.0 \
+            core.v0.17.2 \
+            ppx_jane.v0.17.0 \
+            js_of_ocaml.5.6.0 \
+            js_of_ocaml-ppx.5.6.0
+
+      - name: Build production JavaScript
+        run: opam exec -- dune build --profile release ./web/main.bc.js
+
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp -R static/. _site/
+          cp _build/default/web/main.bc.js _site/main.bc.js
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,5 +1,4 @@
 open! Core
-open! Bonsai_web
 open! Bonsai_web.Cont
 open Bonsai.Let_syntax
 module Size_tracker = Bonsai_web_ui_element_size_hooks.Size_tracker
@@ -79,6 +78,19 @@ let render_footer _graph =
            [
              Vdom.Node.p
                [ Vdom.Node.text ("Aaron Hung © " ^ string_of_int year ^ ".") ];
+             Vdom.Node.div
+               ~attrs:[ Vdom.Attr.class_ "sep" ]
+               [
+                 Vdom.Node.create "img"
+                   ~attrs:[ Vdom.Attr.src "assets/dew.png" ]
+                   [];
+                 Vdom.Node.create "img"
+                   ~attrs:[ Vdom.Attr.src "assets/cherri.png" ]
+                   [];
+                 Vdom.Node.create "img"
+                   ~attrs:[ Vdom.Attr.src "assets/snowy.png" ]
+                   [];
+               ];
              Vdom.Node.p
                [
                  Vdom.Node.text
